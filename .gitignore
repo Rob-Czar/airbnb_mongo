@@ -1,5 +1,7 @@
 # secrets
 .env
+.env.*
+!.env.example
 
 # raw data: Inside Airbnb asks that it not be republished
 data/*
@@ -7,5 +9,12 @@ data/*
 
 # python / notebooks
 .venv/
+venv/
 __pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+.pytest_cache/
+
+# operating system files
+.DS_Store
+Thumbs.db
