@@ -20,6 +20,8 @@ Takes a raw [Inside Airbnb](https://insideairbnb.com/get-the-data/) export of Lo
 | Silver | `silver_listings` | Duplicates removed, types fixed, bad prices and old listings flagged, rows reshaped into nested documents |
 | Gold | `gold_*` | Three aggregation pipelines, each charted with Matplotlib |
 
+The notebook also saves `data/tableau_map.csv`, the cleaned homes with coordinates, for an interactive map in Tableau. Like the raw file, it stays out of this repo.
+
 ## Run it yourself
 
 You need Python 3.10+ and Docker.
