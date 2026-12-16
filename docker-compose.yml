@@ -1,0 +1,26 @@
+# Three MongoDB nodes forming one replica set (rs0).
+# mongo2 and mongo3 share mongo1's network, so "localhost:2701x" means the same
+# thing inside the containers and on your computer.
+services:
+  mongo1:
+    image: mongo:8.0
+    command: mongod --replSet rs0 --port 27017 --bind_ip_all --wiredTigerCacheSizeGB 0.7
+    ports: ["27017:27017", "27018:27018", "27019:27019"]
+    volumes: ["mongo1:/data/db"]
+    healthcheck:   # creates the replica set on first start, then reports its health
+      test: >
+        mongosh --port 27017 --quiet --eval
+        "try { rs.status().ok } catch (e) { rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}, {_id: 1, host: 'localhost:27018'}, {_id: 2, host: 'localhost:27019'}]}).ok }"
+      interval: 5s
+      retries: 20
+  mongo2:
+    image: mongo:8.0
+    command: mongod --replSet rs0 --port 27018 --bind_ip_all --wiredTigerCacheSizeGB 0.7
+    network_mode: "service:mongo1"
+    volumes: ["mongo2:/data/db"]
+  mongo3:
+    image: mongo:8.0
+    command: mongod --replSet rs0 --port 27019 --bind_ip_all --wiredTigerCacheSizeGB 0.7
+    network_mode: "service:mongo1"
+    volumes: ["mongo3:/data/db"]
+volumes: {mongo1: , mongo2: , mongo3: }
