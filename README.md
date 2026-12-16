@@ -2,27 +2,23 @@
 
 Takes a raw [Inside Airbnb](https://insideairbnb.com/get-the-data/) export of London (91,954 rows, 90 columns) through bronze, silver and gold layers on a three-node MongoDB replica set, then charts the results with Matplotlib.
 
-**Start here:** [`airbnb_medallion.ipynb`](airbnb_medallion.ipynb) has the full pipeline, with the reasoning behind each decision and all outputs.
+**Start here:** [`airbnb_medallion.ipynb`](airbnb_medallion.ipynb) has the full pipeline, the reasoning behind each cleaning decision, and all outputs.
 
 ## What I found
 
-- **6% of hosts take about half the estimated revenue.** They're the ones with five or more listings.
-- **About a quarter of entire homes look busier than London's 90-night limit:** 27%, or 19% under a stricter assumption.
-- **A one-bedroom within 2 km of Charing Cross costs £281 a night,** twice the price of one 8-12 km out.
-- **Bigger hosts get lower ratings:** 4.49 on average for hosts with 20+ listings, against 4.78 for hosts with one.
+- **Location drives price.** A one-bedroom within 2 km of Charing Cross costs £281 a night, about twice the price of one 8 km out.
+- **Professional hosts earn the most.** The 6% of hosts with five or more listings take about half the estimated revenue.
 
-![Share of hosts, listings and revenue by host size](images/host_tiers.png)
 ![Median price per guest across London](images/price_map.png)
+![Share of hosts, listings and revenue by host size](images/host_size.png)
 
 ## How it works
 
 | Layer | Collection | What happens |
 |---|---|---|
-| Bronze | `bronze_listings` | Raw CSV loaded unchanged, row and column counts checked against the file |
-| Silver | `silver_listings` | Duplicates removed, types fixed, bad prices flagged, 90 flat columns reshaped into nested documents, schema enforced by the database |
-| Gold | `gold_*` | Five aggregation pipelines, one per question |
-
-MongoDB features used: replica set with majority writes, aggregation pipelines (`$geoNear`, `$bucket`, `$median`, `$setWindowFields`, `$merge`), schema validation, compound and geospatial indexes, and a failover test.
+| Bronze | `bronze_listings` | Raw CSV loaded unchanged, then rows and columns counted |
+| Silver | `silver_listings` | Duplicates removed, types fixed, bad prices and old listings flagged, rows reshaped into nested documents |
+| Gold | `gold_*` | Three aggregation pipelines, each charted with Matplotlib |
 
 ## Run it yourself
 
