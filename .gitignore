@@ -1,0 +1,11 @@
+# secrets
+.env
+
+# raw data: Inside Airbnb asks that it not be republished
+data/*
+!data/.gitkeep
+
+# python / notebooks
+.venv/
+__pycache__/
+.ipynb_checkpoints/
