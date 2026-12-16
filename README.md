@@ -17,7 +17,7 @@ Takes a raw [Inside Airbnb](https://insideairbnb.com/get-the-data/) export of Lo
 | Layer | Collection | What happens |
 |---|---|---|
 | Bronze | `bronze_listings` | Raw CSV loaded unchanged, then rows and columns counted |
-| Silver | `silver_listings` | Duplicates removed, types fixed, bad prices and old listings flagged, rows reshaped into nested documents |
+| Silver | `silver_listings` | Listings without a price and duplicates removed, types fixed, bad prices and old listings flagged, rows reshaped into nested documents |
 | Gold | `gold_*` | Three aggregation pipelines, each charted with Matplotlib |
 
 The notebook also saves `data/tableau_map.csv`, the cleaned homes with coordinates, for an interactive map in Tableau. Like the raw file, it stays out of this repo.
